@@ -16,7 +16,7 @@ export function llmConfigured(): boolean {
 function model() {
   if (process.env.GEMINI_API_KEY) {
     const google = createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY });
-    return google(process.env.GEMINI_MODEL ?? "gemini-2.5-flash");
+    return google(process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite");
   }
   const groq = createGroq({ apiKey: process.env.GROQ_API_KEY });
   return groq(process.env.GROQ_MODEL ?? "llama-3.3-70b-versatile");
