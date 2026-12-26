@@ -176,3 +176,30 @@ tests/          guardrails, confirmation, isolation, MCP contract, agent
 ```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the design and trade-offs.
+
+## Feature status
+
+| Area | Status |
+|---|---|
+| Commerce backend (search, menu, cart, orders, lifecycle) | ✅ Done |
+| MCP server `/mcp` (8 required tools + 4 extra, bearer auth) | ✅ Done |
+| Guardrails (diet, allergens, grand-total budget, closed, injection quarantine) | ✅ Done |
+| Confirmation flow (hash-bound, 5-min, single-use, ₹2,000+ reconfirm) | ✅ Done |
+| Genie web agent (multi-turn, clarifying question, tool trace, tracking) | ✅ Done |
+| LLM mode (Gemini/Groq) with deterministic fallback | ✅ Done |
+| Evals (40 intents + adversarial MCP checks) | ✅ 40/40, 0 violations |
+| Payments, group orders, voice | ⏳ Skipped (deadline scope) |
+
+## Test logins
+
+No shared password is needed: sign up on the live site with any email, or get a
+throwaway test user + MCP token from `POST /api/eval/token` (see above).
+Eval users are fresh on every call, so judges never collide.
+
+## AI usage log
+
+Built with AI assistance for implementation speed; architecture decisions
+(constraint-first guardrails in code, hash-bound confirmation, injection
+quarantine, deterministic fallback) and all verification (tests, evals, live
+MCP/order flow checks) were directed and reviewed by the author. The LLM in
+the product itself never decides safety and has no `place_order` tool.

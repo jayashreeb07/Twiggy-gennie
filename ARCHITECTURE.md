@@ -20,6 +20,27 @@ REST clients ──────────────────────�
                                                 confirmation)        + bundled catalogue
 ```
 
+## Diagram
+
+```mermaid
+flowchart LR
+  U[User / Genie web chat] --> A[Genie agent: LLM or deterministic]
+  X[External AI assistant] -->|Bearer token| M[MCP server /mcp]
+  A --> S[Commerce service + guardrails]
+  M --> S
+  S --> C[(Catalogue JSON: 120 restaurants, 3000 dishes)]
+  S --> D[(Neon Postgres: users, profiles, carts, confirmations, orders, tokens)]
+```
+
+## Data model
+
+Live tables in Postgres: `users`, `profiles` (address, city, diet, allergens,
+default budget), `api_tokens` (hashed), `carts` + `cart_items`,
+`confirmations` (cart hash, total, expiry, used-at), `orders` +
+`order_events`. The catalogue (restaurants/dishes) is bundled JSON served from
+memory with dataset IDs preserved exactly; raw restaurant descriptions are
+quarantined and only cleaned text is served.
+
 ## Layers
 
 ### Catalogue (`lib/catalog.ts`)
