@@ -101,10 +101,11 @@ export async function runLlmAgent(
       "Budget means grand total including delivery and tax. Always preview_order and wait for an explicit yes; you have no place_order tool. Orders above ₹2000 need the user to confirm twice.",
       "Constraints stated in the request are hard: pass them to search_dishes (under ₹X -> max_total=X, arrives in Y minutes -> max_eta_minutes=Y, spicy -> spice_min=4, no <allergen> -> extra_allergens) and pass the stated budget to preview_order. Never present a preview whose grand total exceeds the stated budget or whose ETA exceeds the stated limit; remove it and pick a cheaper/faster safe dish instead. Only relax a stated constraint if search returns nothing, and say exactly what you relaxed.",
       "Multi-turn edits (make it two, swap for less spicy) operate on the real cart via update/remove tools, then re-preview.",
+      "Be decisive: at most two searches, then add the best safe dish, preview, and ask for confirmation in the same turn. Never end a turn with items in the cart but no preview and no question.",
     ].join("\n"),
     messages: messages.map((m) => ({ role: m.role, content: m.content })),
     tools,
-    stopWhen: stepCountIs(8),
+    stopWhen: stepCountIs(14),
   });
 
   for await (const part of result.fullStream) {
