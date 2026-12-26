@@ -1,0 +1,41 @@
+{
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.149",
+    "@ai-sdk/groq": "^4.0.102",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "ai": "^7.1.20",
+    "drizzle-orm": "latest",
+    "next": "latest",
+    "pg": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "latest",
+    "@types/node": "latest",
+    "@types/pg": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "drizzle-kit": "latest",
+    "tailwindcss": "latest",
+    "tsx": "latest",
+    "typescript": "^5",
+    "vitest": "latest"
+  },
+  "name": "twiggy-genie",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:seed:dry": "tsx scripts/seed.ts --dry-run",
+    "dev": "next dev",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "eval": "tsx evals/run-evals.ts"
+  },
+  "version": "0.1.0"
+}
