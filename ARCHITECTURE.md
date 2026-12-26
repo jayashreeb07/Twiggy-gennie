@@ -113,8 +113,9 @@ never "are you sure?" about an allergen.
 
 ### Store (`lib/store/`)
 One interface, two implementations: Postgres (Neon) when `DATABASE_URL` is
-set — tables created if missing and the catalogue seeded on first use, so a
-fresh database deploys cleanly — and an in-memory store otherwise, so the
+set — live tables created if missing on first use (the catalogue is bundled
+JSON served from memory, keeping cold starts fast), so a fresh database
+deploys cleanly — and an in-memory store otherwise, so the
 whole app (including MCP and evals) runs and tests locally with no accounts.
 Production must set `DATABASE_URL`: serverless instances don't share memory.
 

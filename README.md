@@ -153,9 +153,9 @@ order without previewing. The server refuses in code.
    - `AUTH_SECRET` — long random string
    - `GEMINI_API_KEY` or `GROQ_API_KEY` — optional; enables the LLM agent
      (`GEMINI_MODEL` / `GROQ_MODEL` override the defaults)
-4. Deploy. Tables and the restaurant/dish catalogue are created/seeded
-   automatically on first use against a fresh database
-   (`npm run db:push && npm run db:seed` also works manually).
+4. Deploy. Live tables (users, carts, orders, …) are created automatically
+   on first use against a fresh database; the restaurant/dish catalogue is
+   bundled JSON served from memory, so first requests stay fast.
 
 ## Project layout
 

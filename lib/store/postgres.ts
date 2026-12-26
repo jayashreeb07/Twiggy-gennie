@@ -1,5 +1,4 @@
 import { Pool } from "pg";
-import { dishes, restaurants } from "../catalog";
 import type { ApiTokenRecord, Cart, Confirmation, Order, Profile, User } from "../types";
 import type { Store } from "./types";
 
@@ -67,40 +66,12 @@ export class PostgresStore implements Store {
 
   constructor(connectionString: string) {
     this.pool = new Pool({ connectionString, max: 5 });
-    this.ready = this.pool.query(DDL).then(() => this.seedCatalogIfNeeded());
+    // Tables only: the catalogue is bundled JSON served from memory, and no
+    // live table has a foreign key into restaurants/dishes, so seeding 3,000
+    // dishes on first request would just risk a serverless timeout.
+    this.ready = this.pool.query(DDL).then(() => undefined);
   }
 
-  /** Fresh Neon database: load the catalogue once so FK references resolve. */
-  private async seedCatalogIfNeeded(): Promise<void> {
-    const { rows } = await this.pool.query("SELECT count(*)::int AS n FROM dishes");
-    if (rows[0].n >= dishes.length) return;
-    for (const r of restaurants) {
-      await this.pool.query(
-        `INSERT INTO restaurants (id,name,city,cuisine,description_raw,description_clean,
-           lat,lng,rating,open_hours,is_open,price_band)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT (id) DO NOTHING`,
-        [r.id, r.name, r.city, r.cuisine, r.descriptionRaw, r.descriptionClean,
-         r.lat, r.lng, r.rating, r.openHours, r.isOpen, r.priceBand],
-      );
-    }
-    const BATCH = 250;
-    for (let i = 0; i < dishes.length; i += BATCH) {
-      const batch = dishes.slice(i, i + BATCH);
-      const values: string[] = []; const params: unknown[] = [];
-      batch.forEach((d, j) => {
-        const base = j * 10;
-        values.push(`($${base + 1},$${base + 2},$${base + 3},$${base + 4},$${base + 5},$${base + 6},$${base + 7},$${base + 8},$${base + 9},$${base + 10})`);
-        params.push(d.id, d.restaurantId, d.name, d.vegType, d.jainFriendly,
-          d.spiceLevel, d.allergens, d.price, d.prepMinutes, d.rating);
-      });
-      await this.pool.query(
-        `INSERT INTO dishes (id,restaurant_id,name,veg_type,jain_friendly,spice_level,
-           allergens,price,prep_minutes,rating) VALUES ${values.join(",")}
-         ON CONFLICT (id) DO NOTHING`,
-        params as never[],
-      );
-    }
-  }
   private async q<T extends Row = Row>(sql: string, params: unknown[] = []): Promise<T[]> {
     await this.ready;
     const res = await this.pool.query(sql, params as never[]);
