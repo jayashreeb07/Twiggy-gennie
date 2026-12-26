@@ -12,6 +12,10 @@ Built for the Twiggy Genie AI Engineer (Build) brief: a commerce backend
 with IDs kept exactly), a remote MCP server, and Genie, a web chat agent that
 uses the same tools.
 
+**Live demo:** https://twiggy-gennie-ten.vercel.app ·
+**MCP endpoint:** `https://twiggy-gennie-ten.vercel.app/mcp` ·
+**Eval results:** https://twiggy-gennie-ten.vercel.app/evals
+
 ## What it does
 
 - **Commerce API** — search with cuisine/veg/rating/ETA filters
