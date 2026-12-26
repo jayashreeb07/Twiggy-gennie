@@ -21,3 +21,5 @@ export async function PUT(req: Request) {
     return json({ profile: await getProfileView(user) });
   } catch (err) { return errorResponse(err); }
 }
+
+export const preferredRegion = "sin1"; // next to Neon (Singapore)

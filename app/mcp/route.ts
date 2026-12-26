@@ -29,3 +29,5 @@ async function handle(req: Request): Promise<Response> {
 export const POST = handle;
 export const GET = handle;
 export const DELETE = handle;
+
+export const preferredRegion = "sin1"; // next to Neon (Singapore)

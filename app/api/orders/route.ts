@@ -18,3 +18,5 @@ export async function POST(req: Request) {
     return json({ order: await placeOrder(user, body.confirmation_id, body.confirm_high_value ?? false) }, 201);
   } catch (err) { return errorResponse(err); }
 }
+
+export const preferredRegion = "sin1"; // next to Neon (Singapore)

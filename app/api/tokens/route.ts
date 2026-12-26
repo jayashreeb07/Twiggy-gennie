@@ -10,3 +10,5 @@ export async function POST(req: Request) {
     return json({ token, note: "Shown once. Use as Authorization: Bearer <token> at /mcp." }, 201);
   } catch (err) { return errorResponse(err); }
 }
+
+export const preferredRegion = "sin1"; // next to Neon (Singapore)

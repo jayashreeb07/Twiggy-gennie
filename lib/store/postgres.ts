@@ -65,7 +65,16 @@ export class PostgresStore implements Store {
   private ready: Promise<void>;
 
   constructor(connectionString: string) {
-    this.pool = new Pool({ connectionString, max: 5 });
+    // Neon pooled URLs carry channel_binding=require, which node-postgres
+    // through PgBouncer handles poorly; strip it and pin sslmode.
+    let url = connectionString;
+    try {
+      const u = new URL(connectionString);
+      u.searchParams.delete("channel_binding");
+      if (!u.searchParams.get("sslmode")) u.searchParams.set("sslmode", "verify-full");
+      url = u.toString();
+    } catch { /* keep original */ }
+    this.pool = new Pool({ connectionString: url, max: 3, connectionTimeoutMillis: 15000 });
     // Tables only: the catalogue is bundled JSON served from memory, and no
     // live table has a foreign key into restaurants/dishes, so seeding 3,000
     // dishes on first request would just risk a serverless timeout.

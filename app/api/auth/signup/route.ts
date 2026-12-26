@@ -12,3 +12,5 @@ export async function POST(req: Request) {
       { "set-cookie": sessionCookieHeader(signSession(user.id)) });
   } catch (err) { return errorResponse(err); }
 }
+
+export const preferredRegion = "sin1"; // next to Neon (Singapore)

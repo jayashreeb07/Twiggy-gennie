@@ -10,3 +10,5 @@ export async function POST(req: Request) {
     return json({ token });
   } catch (err) { return errorResponse(err); }
 }
+
+export const preferredRegion = "sin1"; // next to Neon (Singapore)

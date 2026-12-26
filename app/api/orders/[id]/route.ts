@@ -10,3 +10,5 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
     return json({ order: await trackOrder(user, id) });
   } catch (err) { return errorResponse(err); }
 }
+
+export const preferredRegion = "sin1"; // next to Neon (Singapore)

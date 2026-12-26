@@ -12,3 +12,5 @@ export async function GET(req: Request) {
       agent_mode: process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY ? "llm" : "deterministic" });
   } catch (err) { return errorResponse(err); }
 }
+
+export const preferredRegion = "sin1"; // next to Neon (Singapore)

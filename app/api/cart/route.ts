@@ -34,3 +34,5 @@ export async function DELETE(req: Request) {
     return json({ cart: dishId ? await removeFromCart(user, dishId) : await clearCart(user) });
   } catch (err) { return errorResponse(err); }
 }
+
+export const preferredRegion = "sin1"; // next to Neon (Singapore)
